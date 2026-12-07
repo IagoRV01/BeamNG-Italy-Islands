@@ -1,0 +1,10 @@
+# game files extracted from BeamNG (not ours to redistribute) and build outputs
+vanilla/
+mod/
+out/
+previews_old/
+previews_raw/
+sq_test/
+test_mod/
+__pycache__/
+*.pyc
