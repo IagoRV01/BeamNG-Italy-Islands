@@ -8,6 +8,7 @@ quit through the harness (gcmd shutdown) and kills it 6 s later if it is still t
 import subprocess, sys, time, os
 
 MARGIN = int(sys.argv[1]) if len(sys.argv) > 1 else 700
+COMMIT_MIN = int(os.environ.get("COMMIT_MIN", "1500"))   # close the game below this much free system commit (MB)
 LOG = os.path.join(os.path.dirname(__file__), '..', 'debug', 'vram_log.txt')
 os.makedirs(os.path.dirname(LOG), exist_ok=True)
 CMD = r'D:\BeamNGTest\current\islandcmd.lua'
@@ -74,7 +75,7 @@ with open(LOG, 'a') as log:
         if not seen and time.time() - t0 > 300:
             break
         free_commit = commit_free_mb()
-        if alive and free_commit < 1500:
+        if alive and free_commit < COMMIT_MIN:
             log.write('%.0f system commit free %d MB -> closing the game\n' % (time.time() - t0, free_commit)); log.flush()
             open(CMD, 'w').write('shutdown(0)')
             time.sleep(6)
