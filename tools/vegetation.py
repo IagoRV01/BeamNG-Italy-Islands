@@ -45,9 +45,9 @@ def trees(isl, g, Z, info, occ_extra, rng, dens=1.0, keep=None):
             out.append((t, a * sq + g.x0, b * sq + g.y0, float(c) - 0.1, rng.uniform(0, 2 * np.pi), rng.uniform(0.8, 1.2)))
 
     forest = info['forest']
-    sample(22000, lambda iy, ix: forest[iy, ix] & (h[iy, ix] > 4) & (slope[iy, ix] < 42), WOODS)
-    sample(1800, lambda iy, ix: ~forest[iy, ix] & (h[iy, ix] > 6) & (slope[iy, ix] < 35), OPEN)
-    sample(2200, lambda iy, ix: (h[iy, ix] > 2.5) & (h[iy, ix] < 14) & (slope[iy, ix] < 30), COAST)
+    sample(8000, lambda iy, ix: forest[iy, ix] & (h[iy, ix] > 4) & (slope[iy, ix] < 42), WOODS)
+    sample(700, lambda iy, ix: ~forest[iy, ix] & (h[iy, ix] > 6) & (slope[iy, ix] < 35), OPEN)
+    sample(900, lambda iy, ix: (h[iy, ix] > 2.5) & (h[iy, ix] < 14) & (slope[iy, ix] < 30), COAST)
     return out
 
 

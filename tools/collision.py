@@ -107,7 +107,7 @@ def pad2049(Z, fill_right=None):
     return out
 
 
-def build_tile(root, name, origin, sq, Z2049, lm2049, grp, err=0.15):
+def build_tile(root, name, origin, sq, Z2049, lm2049, grp, err=0.25):
     P, groups = mesh_from_grid(Z2049, lm2049, sq, err)
     os.makedirs(root + REL, exist_ok=True)
     fn = 'col_%s.dae' % name

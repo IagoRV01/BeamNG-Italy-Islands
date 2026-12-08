@@ -44,7 +44,7 @@ def build():
         lmc[-1, :] = 255
         Zf[:, k * (N - 1):k * (N - 1) + N] = Zc
         keep = lambda iy, ix: (iy >= PAD) & (iy < PAD + N - 1) & (ix >= PAD) & (ix < PAD + N - 1)
-        for t, x, y, z, yaw, s in veg.trees(isl, gw, Z, info, np.zeros_like(info['core']), rng, dens=0.35, keep=keep):
+        for t, x, y, z, yaw, s in veg.trees(isl, gw, Z, info, np.zeros_like(info['core']), rng, dens=0.3, keep=keep):
             c, sn = np.cos(yaw), np.sin(yaw)
             fitems.append((t, export.forest_line(t, x, y, z, [c, sn, 0, -sn, c, 0, 0, 0, 1], s)))
         blocks.append(dict(name='north%d' % k, origin=(x0, y0), sq=RG.SQ, maxh=RG.MAXH, Zu=carve.to_u16(Zc, RG.MAXH), lm=lmc))
@@ -65,7 +65,7 @@ def build():
         lmk = lm_raw[k]
         lnx = lm_raw[k + 1][:, 1] if k + 1 < RG.NBLK else None
         obj, ntri = collision.build_tile(root, 'north%d' % k, RG.block_origin(k), RG.SQ, collision.pad2049(Zk, nxt),
-                                         collision.pad2049(lmk, lnx), 'islands_north', err=0.35)
+                                         collision.pad2049(lmk, lnx), 'islands_north', err=0.5)
         L['extra_objects'].append(obj)
         print('north: collision %d: %d triangles' % (k, ntri), flush=True)
     np.save('out/final_north.npy', Zf)

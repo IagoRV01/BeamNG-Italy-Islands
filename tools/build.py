@@ -54,6 +54,15 @@ if 'north' in keys:
     results.append(build_north.build())
     keys = keys
 
+# merge all area terrains into two big blocks (each extra TerrainBlock costs ~270 MB VRAM regardless of size)
+if '--split' not in sys.argv and results:
+    import world
+    sources = [b for _, _, blocks, _ in results for b in blocks]
+    merged = world.compose(sources, world.BLOCKS4)
+    for r in results:
+        r[2].clear()
+    results[-1][2].extend(merged)
+
 previews = {}
 pv = 'previews/'
 if os.path.isdir(pv):

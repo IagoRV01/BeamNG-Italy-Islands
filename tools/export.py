@@ -76,7 +76,6 @@ def road_objects(r, parent, rng):
 
     if kind == 'main':
         layer('italy_asphalt_overlay_light', 0, W, renderPriority=20, textureLength=112, startEndFade=[10, 10])
-        layer('italy_road_cracks', 0, 4.0, size=12, prob=0.35, renderPriority=26, textureLength=16, startEndFade=[20, 10], distanceFade=[80, 40])
         tm = r.get('town_mask', np.zeros(n, bool))
         for s in (1, -1):
             layer('italy_road_markings_line_thin', s * (W / 2 - 0.35), 0.15, renderPriority=23, textureLength=4, distanceFade=[80, 40], startEndFade=[0.1, 0.1])
@@ -87,7 +86,6 @@ def road_objects(r, parent, rng):
     elif kind == 'street':
         layer('m_road_variation_01', 0, W - 0.6, renderPriority=25, textureLength=112, startEndFade=[10, 10], distanceFade=[80, 40])
         for s in (1, -1):
-            layer('italy_road_edge_concrete', s * (W / 2 + 0.2), 0.4, renderPriority=22, textureLength=4, distanceFade=[80, 40])
             layer('italy_concrete_sidewalk_decalroad', s * (W / 2 + 1.25), 2.0, renderPriority=52, textureLength=8, distanceFade=[80, 40])
     else:
         layer('m_dirt_variation_01', 0, W + 3.0, renderPriority=5, textureLength=128, startEndFade=[10, 10], distanceFade=[80, 40])
