@@ -8,8 +8,13 @@ python tools/gcmd.py "shutdown(0)" >/dev/null 2>&1; sleep 8
 taskkill //F //IM BeamNG.drive.x64.exe >/dev/null 2>&1; sleep 2
 rm -f $C/islandready.txt $C/islandcmd.lua
 (python tools/vram_guard.py 700 > debug/guard_$LABEL.txt 2>&1 &)
-timeout 150 python tools/run_test.py $ZIP out/zz_harness.zip >/dev/null 2>&1
-for i in $(seq 1 100); do [ -f $C/islandready.txt ] && break; sleep 5; done
+# the launcher refuses every other start after a game exit: retry until the level is up (max 3 tries)
+for try in 1 2 3; do
+  timeout 150 python tools/run_test.py $ZIP out/zz_harness.zip >/dev/null 2>&1
+  for i in $(seq 1 60); do [ -f $C/islandready.txt ] && break; tasklist | grep -qi "BeamNG.drive.x64" || { sleep 5; tasklist | grep -qi "BeamNG.drive.x64" || break; }; sleep 5; done
+  [ -f $C/islandready.txt ] && break
+  taskkill //F //IM BeamNG.drive.x64.exe >/dev/null 2>&1; taskkill //F //IM BeamNG.drive.exe >/dev/null 2>&1; sleep 5
+done
 if [ ! -f $C/islandready.txt ]; then echo "$LABEL: level never loaded" >> debug/vram_results.txt; exit 1; fi
 sleep 25
 A=$(nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits -i 1)
