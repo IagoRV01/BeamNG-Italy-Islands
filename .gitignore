@@ -8,3 +8,6 @@ sq_test/
 test_mod/
 __pycache__/
 *.pyc
+debug/
+frames/
+target/
